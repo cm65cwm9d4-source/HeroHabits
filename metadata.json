@@ -1,0 +1,6 @@
+{
+  "name": "Hero Habits",
+  "description": "A mobile-first tactical fitness and habit-tracking game integrated with Firebase Auth and Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

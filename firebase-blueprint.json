@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores the tracking metrics, leveling statistics, streaks, and inventory for each hero.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique Firebase Authentication user ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Descriptive profile alias."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL link to the custom character avatar image."
+        },
+        "level": {
+          "type": "integer",
+          "description": "The current rank level of the user."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "The current tactical experience points."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Tactical armory balance of Hero Coins."
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Consecutive days of active discipline streak."
+        },
+        "habitsCompleted": {
+          "type": "integer",
+          "description": "Total count of successful objective completions."
+        },
+        "studyHours": {
+          "type": "integer",
+          "description": "Active training or study hours registered."
+        },
+        "focusScore": {
+          "type": "integer",
+          "description": "Current productivity focus score percentage."
+        },
+        "equippedSuit": {
+          "type": "string",
+          "description": "The ID of the currently equipped hero armor."
+        },
+        "ownedSuits": {
+          "type": "array",
+          "description": "List of unlocked or purchased hero suits."
+        },
+        "ownedGadgets": {
+          "type": "array",
+          "description": "List of purchase codes for auxiliary gadgets."
+        },
+        "ownedIdentityPacks": {
+          "type": "array",
+          "description": "List of purchase codes for visual frames and badges."
+        },
+        "ownedVisualFx": {
+          "type": "array",
+          "description": "List of purchased interactive visual particle effect triggers."
+        },
+        "postureProgress": {
+          "type": "integer",
+          "description": "Active posture mission completion percentage (0-100)."
+        },
+        "screenTimeProgress": {
+          "type": "integer",
+          "description": "Active screen-time optimization percentage (0-100)."
+        },
+        "studyProgress": {
+          "type": "integer",
+          "description": "Active study focus session percentage (0-100)."
+        },
+        "bossHealthProcrastination": {
+          "type": "integer",
+          "description": "Current percentage health of Dr. Procrastination boss."
+        },
+        "bossHealthScrollMonster": {
+          "type": "integer",
+          "description": "Current percentage health of The Scroll Monster boss."
+        },
+        "bossHealthSlouchBeast": {
+          "type": "integer",
+          "description": "Current percentage health of The Slouch Beast boss."
+        },
+        "weeklyStreaksProgress": {
+          "type": "integer",
+          "description": "Weekly day completion progress count out of 7."
+        },
+        "weeklyXpProgress": {
+          "type": "integer",
+          "description": "Weekly progress XP accumulated for weekly rewards."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account initialization timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last metrics save timestamp."
+        }
+      },
+      "required": ["userId", "level", "xp", "coins", "streak"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile collection holding individual game states."
+    }
+  }
+}

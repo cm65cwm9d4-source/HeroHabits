@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string 
+        && data.userId.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() <= 100
+        && data.avatarUrl is string
+        && data.avatarUrl.size() <= 1048
+        && data.level is int
+        && data.level >= 0
+        && data.xp is int
+        && data.xp >= 0
+        && data.coins is int
+        && data.coins >= 0
+        && data.streak is int
+        && data.streak >= 0
+        && data.habitsCompleted is int
+        && data.habitsCompleted >= 0
+        && data.studyHours is int
+        && data.studyHours >= 0
+        && data.focusScore is int
+        && data.focusScore >= 0
+        && data.equippedSuit is string
+        && data.equippedSuit.size() <= 64
+        && data.ownedSuits is list
+        && data.ownedGadgets is list
+        && data.ownedIdentityPacks is list
+        && data.ownedVisualFx is list
+        && data.postureProgress is int
+        && data.postureProgress >= 0
+        && data.postureProgress <= 100
+        && data.screenTimeProgress is int
+        && data.screenTimeProgress >= 0
+        && data.screenTimeProgress <= 100
+        && data.studyProgress is int
+        && data.studyProgress >= 0
+        && data.studyProgress <= 100
+        && data.bossHealthProcrastination is int
+        && data.bossHealthProcrastination >= 0
+        && data.bossHealthProcrastination <= 100
+        && data.bossHealthScrollMonster is int
+        && data.bossHealthScrollMonster >= 0
+        && data.bossHealthScrollMonster <= 100
+        && data.bossHealthSlouchBeast is int
+        && data.bossHealthSlouchBeast >= 0
+        && data.bossHealthSlouchBeast <= 100
+        && data.weeklyStreaksProgress is int
+        && data.weeklyStreaksProgress >= 0
+        && data.weeklyStreaksProgress <= 7
+        && data.weeklyXpProgress is int
+        && data.weeklyXpProgress >= 0;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      
+      allow create: if isOwner(userId) 
+        && isValidUserProfile(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+        
+      allow update: if isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isOwner(userId);
+    }
+  }
+}
